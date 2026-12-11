@@ -1,0 +1,8 @@
+{
+  "name": "desk2app-nestjs-example",
+  "private": true,
+  "scripts": { "build": "tsc", "start": "tsc && node --env-file=.env dist/main.js" },
+  "engines": { "node": ">=20.6" },
+  "dependencies": { "@desk2app/sdk": "^1.0.1", "@nestjs/common": "^12.6.0", "@nestjs/core": "^12.6.0", "@nestjs/platform-express": "^12.6.0", "reflect-metadata": "^0.2.2", "rxjs": "^7.8.1" },
+  "devDependencies": { "@types/express": "^5.0.0", "@types/node": "^22", "typescript": "^5" }
+}
