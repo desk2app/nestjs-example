@@ -12,13 +12,13 @@ export class Desk2AppController {
   @Post('desk2app/pair')
   async pair() {
     const user = currentUser();
-    return (await this.d2a.client()).pairing.create({ userId: user.id, displayName: user.name }); // { url, code, expiresAt }
+    return this.d2a.client.pairing.create({ userId: user.id, displayName: user.name }); // { url, code, expiresAt }
   }
 
   @Post('orders')
   async createOrder(@Body() order: { id: number; ownerId: string; total: string; customer: string }) {
     // save it in your database first
-    await (await this.d2a.client()).notifications.send({
+    await this.d2a.client.notifications.send({
       userId: order.ownerId,
       title: `New order #${order.id}`,
       body: `€${order.total} from ${order.customer}`,
@@ -30,7 +30,7 @@ export class Desk2AppController {
 
   @Post('quotes/:id/send')
   async sendQuote(@Param('id') id: string) {
-    const approval = await (await this.d2a.client()).approvals.request({
+    const approval = await this.d2a.client.approvals.request({
       userId: currentUser().id,
       title: `Send quote ${id}?`,
       body: '€1,250 excl. VAT to Acme BV',

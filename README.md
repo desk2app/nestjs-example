@@ -27,7 +27,7 @@ curl -X POST localhost:3000/quotes/Q-2041/send
 
 ## What's inside
 
-- `src/desk2app.service.ts`: loads the ES-module SDK with `import()` (needs `"module": "nodenext"` in `tsconfig.json`)
+- `src/desk2app.service.ts`: the SDK client and webhook check, injectable in every controller
 - `src/desk2app.controller.ts`: pairing, notifications, approvals and the webhook
 - `src/main.ts`: `NestFactory.create(AppModule, { rawBody: true })` for webhook signatures
 
